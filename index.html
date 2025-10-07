@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jogo de Nave — Feira de Profissões</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- MENU PRINCIPAL -->
+    <section id="menu" class="screen visible">
+      <div class="card">
+        <h1 class="title">Jogo da Nave</h1>
+        <p class="subtitle">Feira de Profissões • UNISENAI</p>
+
+        <div class="form-grid">
+          <label for="selectDifficulty">Dificuldade</label>
+          <select id="selectDifficulty">
+            <option value="easy">Fácil</option>
+            <option value="medium">Médio</option>
+            <option value="hard">Difícil</option>
+          </select>
+
+          <label for="selectColor">Cor da Nave</label>
+          <select id="selectColor">
+            <option value="#00ff88">Verde</option>
+            <option value="#3aa0ff">Azul</option>
+            <option value="#ff5b5b">Vermelha</option>
+            <option value="#ffffff">Branca</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="startButton" class="btn primary">Iniciar Jogo</button>
+          <button id="showRecordsButton" class="btn">Ver Recordes</button>
+          <button id="showHelpButton" class="btn">Como jogar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE RECORDES -->
+    <section id="recordes" class="screen">
+      <div class="card">
+        <h2>Recordes</h2>
+        <p class="muted">Top 10 (local neste navegador)</p>
+        <table class="table">
+          <thead>
+            <tr><th>#</th><th>Nome</th><th>Pontuação</th><th>Data</th></tr>
+          </thead>
+          <tbody id="listaRecordes"></tbody>
+        </table>
+        <div class="actions">
+          <button id="backToMenuFromRecords" class="btn">Voltar ao Menu</button>
+          <button id="resetRecords" class="btn danger">Zerar recordes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE AJUDA -->
+    <section id="help" class="screen">
+      <div class="card">
+        <h2>Como jogar</h2>
+        <ul class="help-list">
+          <li>Movimento: <strong>← → ↑ ↓</strong> ou <strong>W A S D</strong></li>
+          <li>Atirar: <strong>Barra de espaço</strong></li>
+          <li>Coletar <span class="pill">moedas</span> para ganhar pontos.</li>
+          <li>Derrubar inimigos também dá pontos.</li>
+          <li>Se encostar em um inimigo: <strong>Game Over</strong>.</li>
+        </ul>
+        <div class="actions">
+          <button id="backToMenuFromHelp" class="btn">Voltar ao Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE JOGO -->
+    <section id="gameScreen" class="screen">
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="480" height="720" aria-label="Jogo de nave"></canvas>
+        <div class="hud">
+          <div id="hudScore" class="hud-item">Score: 0</div>
+          <div id="hudTime" class="hud-item">Tempo: 0s</div>
+          <div id="hudDiff" class="hud-item">Dif.: Fácil</div>
+        </div>
+      </div>
+
+      <!-- OVERLAY GAME OVER -->
+      <div id="gameOverOverlay" class="overlay">
+        <div class="card overlay-card">
+          <h2>Game Over</h2>
+          <p>Sua pontuação: <strong id="finalScore">0</strong></p>
+          <label for="playerName">Seu nome (até 10 chars)</label>
+          <input type="text" id="playerName" maxlength="10" placeholder="Ex.: ANA, LEO, JOÃO">
+          <div class="actions">
+            <button id="submitScore" class="btn primary">Salvar</button>
+            <button id="btnBackToMenu" class="btn">Menu</button>
+            <button id="btnReplay" class="btn">Jogar de novo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
